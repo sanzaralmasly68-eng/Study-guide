@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<title>Türkiye Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E30A17;--red-dark:#B50711;--navy:#0F172A;--slate:#475569;--bg-light:#F8FAFC;--white:#FFFFFF;--border:#E2E8F0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg-light);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.flag-icon{width:28px;height:18px;border-radius:3px;object-fit:cover;vertical-align:middle;box-shadow:0 0 4px rgba(0,0,0,.25)}
+.top-banner{background:var(--navy);color:var(--white);border-bottom:2px solid var(--red);padding:10px 0;font-size:.88rem}
+.top-banner-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.quota-text{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.quota-badge{background:var(--red);color:var(--white);padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:700}
+.timer-box-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timer-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:6px;font-weight:700;font-size:.85rem}
+header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-bar{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:12px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;cursor:pointer;color:var(--navy)}
+.brand span span{color:var(--red)}
+.lang-bar{display:flex;gap:4px;background:var(--bg-light);padding:3px;border-radius:8px;border:1px solid var(--border)}
+.lang-btn{border:none;background:transparent;padding:5px 9px;border-radius:6px;font-weight:700;font-size:.78rem;cursor:pointer;color:var(--slate)}
+.lang-btn.active{background:var(--red);color:var(--white)}
+.hero{background:linear-gradient(135deg,rgba(15,23,42,.94),rgba(30,41,59,.92)),url('https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg') center/cover no-repeat;color:var(--white);padding:55px 20px;border-radius:16px;margin-top:24px;text-align:center}
+.hero h1{font-size:2.2rem;font-weight:800;margin-bottom:12px}
+.hero p{max-width:680px;margin:0 auto;color:#CBD5E1;font-size:1rem}
+.page-buttons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.page-nav-btn{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:left;cursor:pointer;transition:all .2s ease;box-shadow:0 4px 14px rgba(15,23,42,.04);display:flex;flex-direction:column;gap:6px}
+.page-nav-btn:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.btn-tag{font-size:.75rem;font-weight:700;color:var(--red);text-transform:uppercase}
+.btn-title{font-size:1.1rem;font-weight:700;color:var(--navy)}
+.btn-desc{font-size:.88rem;color:var(--slate)}
+.sub-page{display:none;margin-top:24px;margin-bottom:50px}
+.sub-page.active{display:block}
+.panel-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.panel-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.panel-header h2{font-size:1.45rem;font-weight:700}
+.back-btn{background:var(--navy);color:var(--white);border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:.88rem;cursor:pointer}
+.back-btn:hover{background:#1E293B}
+.table-box{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px 16px;border-bottom:1px solid var(--border);text-align:left;font-size:.92rem;vertical-align:middle}
+th{background:#F1F5F9;font-weight:700;color:var(--navy);white-space:nowrap}
+tbody tr:hover{background:#FAFBFD}
+td small{color:#64748B}
+.price-tag{background:#ECFDF5;color:#065F46;font-weight:700;padding:4px 10px;border-radius:6px;display:inline-block}
+.doc-table{min-width:560px}
+.doc-table th,.doc-table td{border:1px solid var(--border)}
+.uni-title{margin:26px 0 12px;color:var(--red);font-size:1.2rem}
+.note-box{margin-top:24px;padding:18px 22px;background:#FEF2F2;border-left:4px solid var(--red);border-radius:8px;font-size:.95rem}
+.sys-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.sys-btn{background:var(--bg-light);border:2px solid var(--border);border-radius:10px;padding:12px;font-weight:700;font-size:.9rem;color:var(--navy);cursor:pointer;text-align:center}
+.sys-btn.active{border-color:var(--red);background:#FEF2F2;color:var(--red)}
+.rows-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.grade-row{display:grid;grid-template-columns:1fr 150px 42px;gap:10px}
+.input-field{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:.92rem;background:#fff;color:var(--navy)}
+.input-field:focus{outline:2px solid rgba(227,10,23,.25);border-color:var(--red)}
+.del-btn{background:#FEE2E2;color:#DC2626;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+.calc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.btn-red{background:var(--red);color:var(--white);border:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer}
+.btn-red:hover{background:var(--red-dark)}
+.btn-gray{background:var(--bg-light);color:var(--navy);border:1px solid var(--border);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer}
+.btn-wa{background:#25D366;color:#fff;border:none;padding:12px 18px;border-radius:8px;font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-wa:hover{background:#1EBE5A}
+.result-bar{background:var(--navy);color:var(--white);border-radius:10px;padding:18px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.result-bar strong{font-size:1.4rem;display:block}
+.result-bar small{color:#94A3B8;font-size:.8rem}
+.info-text{display:flex;flex-direction:column;gap:14px;color:var(--slate);line-height:1.65}
+.info-text h3{color:var(--navy);font-size:1.15rem}
+.info-text ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.info-text strong{color:var(--navy)}
+.sec-head{font-weight:700;color:var(--navy);background:#F1F5F9;border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;text-align:center;margin-top:10px}
+.video-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.video-row video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px;display:block}
+.video-row p{margin-top:8px;text-align:center;font-weight:600;color:var(--navy);font-size:.9rem}
+.uni-head{display:flex;align-items:center;gap:12px;margin:26px 0 12px;padding:14px 18px;background:var(--navy);color:#fff;border-radius:12px;border-left:5px solid var(--red)}
+.uni-head h3{font-size:1.15rem}.uni-head small{color:#CBD5E1;display:block;font-weight:500}
+.yt-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.yt-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.yt-link{display:block;text-align:center;margin-top:4px;font-size:.82rem;font-weight:600;color:var(--red);text-decoration:none}
+.yt-link:hover{text-decoration:underline}
+.reg-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.reg-form .full{grid-column:1/-1}
+.seg-label{font-size:.82rem;font-weight:700;color:var(--slate);margin:18px 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg-btn{background:var(--bg-light);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-weight:700;color:var(--navy);display:flex;flex-direction:column;gap:2px}
+.seg-btn small{font-weight:600;color:var(--slate);font-size:.78rem}
+.seg-btn.active{border-color:var(--red);background:#FEF2F2}
+.seg-btn.active small{color:var(--red)}
+.form-status{margin-top:10px;font-size:.88rem;font-weight:600;min-height:1.2em}
+.pay-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:14px}
+.pay-box{border:1px solid var(--border);border-radius:14px;padding:22px;background:#fff}
+.pay-box h4{font-size:1.05rem;margin-bottom:14px}
+.cc{position:relative;aspect-ratio:1.586;max-width:380px;margin:0 auto 14px;border-radius:18px;padding:22px;color:#fff;background:linear-gradient(135deg,#0F172A 0%,#1E293B 55%,#E30A17 130%);box-shadow:0 14px 30px rgba(15,23,42,.28);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.cc:before{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-80px;border-radius:50%;background:rgba(255,255,255,.07)}
+.cc:after{content:"";position:absolute;width:160px;height:160px;left:-50px;bottom:-70px;border-radius:50%;background:rgba(255,255,255,.05)}
+.cc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.cc-chip{width:44px;height:32px;border-radius:7px;background:linear-gradient(135deg,#FDE68A,#D4A93A)}
+.cc-tag{font-weight:800;letter-spacing:1px;font-size:.85rem;opacity:.9}
+.cc-num{font-size:1.45rem;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;position:relative;z-index:1;word-break:break-all}
+.cc-bottom{position:relative;z-index:1;font-size:.72rem;color:#CBD5E1;letter-spacing:1px;text-transform:uppercase}
+.card-copy{display:block;width:100%;max-width:380px;margin:0 auto 18px}
+.pay-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-form .full{grid-column:1/-1}
+.pay-form label{font-size:.78rem;font-weight:700;color:var(--slate);display:block;margin-bottom:4px}
+.copy-row{display:flex;align-items:center;gap:10px;background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.copy-row .cv{flex:1;min-width:0}
+.copy-row small{display:block;color:var(--slate);font-size:.74rem;font-weight:600}
+.copy-row b{display:block;font-size:.93rem;word-break:break-all;font-variant-numeric:tabular-nums}
+.copy-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{background:#1E293B}
+.copy-btn.ok{background:#059669}
+.pay-note{font-size:.8rem;color:var(--slate);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px 12px;margin-top:12px}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat-card{background:var(--bg-light);border:1px solid var(--border);border-radius:12px;padding:16px}
+.stat-card small{color:var(--slate);font-weight:600;font-size:.78rem}
+.stat-card strong{display:block;font-size:1.3rem;margin-top:4px}
+.stat-card.hl{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat-card.hl small{color:#94A3B8}
+.cost-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cost-ctrl label{font-size:.8rem;font-weight:700;color:var(--slate);display:block;margin-bottom:4px}
+.cost-main{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center;margin-top:8px}
+.donut{width:220px;height:220px;border-radius:50%;margin:auto;position:relative}
+.donut:after{content:attr(data-total);position:absolute;inset:34px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;text-align:center}
+.bar-line{margin-bottom:12px}
+.bar-top{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:4px;gap:8px}
+.bar-track{height:12px;background:#E2E8F0;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .5s}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+footer{background:var(--navy);color:#CBD5E1;padding:20px 0;margin-top:40px;font-size:.88rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-inner a{color:var(--white);text-decoration:none;font-weight:600}
+.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-tooltip{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+@media (max-width:820px){.page-buttons-grid,.sys-grid,.reg-form,.pay-grid,.cost-ctrl,.cost-main{grid-template-columns:1fr}.stat-cards{grid-template-columns:1fr 1fr}.hero h1{font-size:1.7rem}.grade-row{grid-template-columns:1fr 110px 42px}.seg{grid-template-columns:1fr}.cc-num{font-size:1.2rem}}
+
+/* ===== МОБИЛЬДІ / ПЛАНШЕТ БЕЙІМДЕУ ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,video{max-width:100%}
+button,a,select,input,textarea{-webkit-tap-highlight-color:transparent}
+button,.sys-btn,.seg-btn,.lang-btn{touch-action:manipulation}
+input.input-field,textarea.input-field{-webkit-appearance:none;appearance:none}
+.container{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.video-row{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.table-box{-webkit-overflow-scrolling:touch;max-width:100%}
+.stat-card strong,.result-bar strong{word-break:break-word}
+@media (max-width:1024px){
+  .page-buttons-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .sys-grid{grid-template-columns:1fr 1fr}
+  .page-buttons-grid{grid-template-columns:repeat(2,1fr)}
+  .panel-card{padding:22px}
+  .cost-main{gap:18px}
+}
+@media (min-width:561px) and (max-width:820px){
+  .seg{grid-template-columns:1fr 1fr}
+  .reg-form{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .page-buttons-grid{grid-template-columns:1fr}
+  .container{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .top-banner{font-size:.8rem;padding:8px 0}
+  .top-banner-inner{justify-content:center;text-align:center;gap:8px}
+  .quota-text{justify-content:center;gap:8px}
+  .timer-box-group{justify-content:center;gap:6px}
+  .timer-chip{padding:3px 7px;font-size:.78rem}
+  .nav-bar{justify-content:center;min-height:0;gap:6px;padding:8px 0}
+  .brand{font-size:1.05rem}
+  .lang-btn{padding:7px 10px;font-size:.78rem}
+  .hero{padding:36px 16px;margin-top:16px;border-radius:14px}
+  .hero h1{font-size:1.5rem}
+  .hero p{font-size:.92rem}
+  .page-buttons-grid{gap:12px;margin-top:16px}
+  .page-nav-btn{padding:18px}
+  .btn-title{font-size:1.02rem}
+  .sub-page{margin-top:16px;margin-bottom:34px}
+  .panel-card{padding:16px;border-radius:12px}
+  .panel-header{margin-bottom:16px}
+  .panel-header h2{font-size:1.2rem;line-height:1.3}
+  .back-btn{padding:10px 14px}
+  th,td{padding:10px 12px;font-size:.85rem}
+  .uni-title{font-size:1.05rem}
+  .note-box{padding:14px 16px;font-size:.88rem}
+  .sec-head{padding:12px 14px;font-size:.88rem}
+  .info-text{line-height:1.6}
+  .info-text ul{padding-left:18px}
+  .uni-head{padding:12px 14px;gap:10px}
+  .uni-head h3{font-size:1rem}
+  .input-field{font-size:16px;padding:12px}
+  .sys-btn{padding:12px 8px;font-size:.84rem}
+  .grade-row{grid-template-columns:1fr 96px 44px;gap:8px}
+  .btn-red,.btn-gray{padding:12px 16px;flex:1 1 auto}
+  .del-btn{min-height:44px}
+  .result-bar{padding:16px;gap:12px}
+  .result-bar>div{flex:1 1 100%}
+  .pay-grid{gap:16px}
+  .pay-box{padding:16px}
+  .cc{padding:18px;border-radius:16px}
+  .cc-num{font-size:1.1rem;letter-spacing:1px}
+  .copy-row{flex-wrap:wrap}
+  .copy-row .cv{flex:1 1 100%}
+  .copy-row .copy-btn{width:100%;padding:11px 14px}
+  .copy-btn{min-height:44px}
+  .btn-wa{padding:14px 16px}
+  .pay-form{grid-template-columns:1fr}
+  .stat-cards{gap:10px}
+  .stat-card{padding:12px}
+  .stat-card strong{font-size:1.05rem}
+  .donut{width:190px;height:190px}
+  .donut:after{inset:30px;font-size:1.1rem}
+  .bar-top{font-size:.8rem}
+  .footer-inner{justify-content:center;text-align:center}
+}
+@media (max-width:380px){
+  .brand{font-size:.98rem}
+  .lang-btn{padding:7px 8px}
+  .grade-row{grid-template-columns:1fr 84px 44px}
+  .stat-cards{grid-template-columns:1fr}
+  .sys-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .cc-num{font-size:1rem}
+}
+@media (max-height:500px) and (orientation:landscape){
+  header{position:static}
+}
+@media (hover:none){
+  .page-nav-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="container top-banner-inner">
+    <div class="quota-text">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg" alt="TR" class="flag-icon">
+      <span>Тек 50 адам қабылданады:</span>
+      <span class="quota-badge">25 Қазақстан • 25 Өзбекстан</span>
+    </div>
+    <div class="timer-box-group">
+      <span>12.09.2027 дейін:</span>
+      <span class="timer-chip"><span id="t-days">000</span> <small>күн</small></span>
+      <span class="timer-chip"><span id="t-hours">00</span> <small>сағ</small></span>
+      <span class="timer-chip"><span id="t-mins">00</span> <small>мин</small></span>
+      <span class="timer-chip"><span id="t-secs">00</span> <small>сек</small></span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container nav-bar">
+    <div class="brand notranslate" translate="no" onclick="openPage('home')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg" alt="TR" class="flag-icon">
+      <span>Türkiye <span>Study Guide</span></span>
+    </div>
+    <div class="lang-bar notranslate" translate="no">
+      <button class="lang-btn active" id="l-kk" onclick="setLang('kk')">ҚАЗ</button>
+      <button class="lang-btn" id="l-uz" onclick="setLang('uz')">O'ZB</button>
+      <button class="lang-btn" id="l-ru" onclick="setLang('ru')">РУС</button>
+      <button class="lang-btn" id="l-tr" onclick="setLang('tr')">TR</button>
+      <button class="lang-btn" id="l-en" onclick="setLang('en')">ENG</button>
+    </div>
+  </div>
+</header>
+
+<div id="google_translate_element" style="display:none"></div>
+
+<div class="container">
+
+<main id="page-home">
+  <section class="hero">
+    <h1>Түркия университеттеріне оқуға түсу</h1>
+    <p>Барлығы 50 орын (25 Қазақстан, 25 Өзбекстан). Қабылдау 2027 жылдың 12 қыркүйегінде аяқталады.</p>
+  </section>
+  <div class="page-buttons-grid">
+    <button class="page-nav-btn" onclick="openPage('universities')"><span class="btn-tag">Бет 01</span><span class="btn-title">Университеттер, мамандықтар және бағалар</span><span class="btn-desc">Қай университеттерге түсіретініміз және жылдық оқу ақысы</span></button>
+    <button class="page-nav-btn" onclick="openPage('calculator')"><span class="btn-tag">Бет 02</span><span class="btn-title">Аттестат орташа балын есептеу</span><span class="btn-desc">4-тік, 5-тік, 10-дық және 100-дік жүйемен есептеу</span></button>
+    <button class="page-nav-btn" onclick="openPage('founder')"><span class="btn-tag">Бет 03</span><span class="btn-title">Басқарушы туралы</span><span class="btn-desc">Жоба басқарушысымен танысу және байланыс</span></button>
+    <button class="page-nav-btn" onclick="openPage('course')"><span class="btn-tag">Бет 04</span><span class="btn-title">Түрік тілі курсы</span><span class="btn-desc">Қай қалада Түрік тілін меңгере алатыныңыз жайлы</span></button>
+    <button class="page-nav-btn" onclick="openPage('unis')"><span class="btn-tag">Бет 05</span><span class="btn-title">Жоғары оқу орындары</span><span class="btn-desc">Университеттерді таныстыру</span></button>
+    <button class="page-nav-btn" onclick="goDocs()"><span class="btn-tag">Бет 06</span><span class="btn-title">Қажетті құжаттар</span><span class="btn-desc">Талап етілетін құжаттар</span></button>
+    <button class="page-nav-btn" onclick="openPage('costs')"><span class="btn-tag">Бет 07</span><span class="btn-title">Жылдық шығын</span><span class="btn-desc">Сіздің жылдық шығыныңызды біз алдан ала жоспарлаймыз</span></button>
+    <button class="page-nav-btn" onclick="openPage('register')"><span class="btn-tag">Бет 08</span><span class="btn-title">Тіркелу, келісім шарт және төлем</span><span class="btn-desc">Бұл түйме нақты білім алуды жоспарлаған болашақ студенттеріміз үшін</span></button>
+  </div>
+</main>
+
+<!-- 01 -->
+<section id="page-universities" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Қай университеттерге түсіреміз, мамандықтар және бағалар</h2><button class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <h3 class="uni-title" style="margin-top:6px">1. Kırklareli Üniversitesi (Кыркларели қаласы)</h3>
+    <div class="table-box" id="tbl-klu"></div>
+    <h3 class="uni-title">2. Ondokuz Mayıs Üniversitesi (Самсун қаласы)</h3>
+    <div class="table-box" id="tbl-omu"></div>
+    <div class="note-box"><strong>Ескерту:</strong> Университеттердің оқу ақысы осы үлгіде есептеледі. Басқа университеттерде де бағалар таңдаған мамандық пен факультетке байланысты өзгеріп отырады.</div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="page-calculator" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Аттестаттың орташа балын есептеу</h2><button class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <p style="margin-bottom:10px;font-weight:600;">Қай жүйемен есептейсіз?</p>
+    <div class="sys-grid">
+      <button class="sys-btn" id="s-4" onclick="setSystem(4)">4-тік жүйе (0–4)</button>
+      <button class="sys-btn active" id="s-5" onclick="setSystem(5)">5-тік жүйе (0–5)</button>
+      <button class="sys-btn" id="s-10" onclick="setSystem(10)">10-дық жүйе (0–10)</button>
+      <button class="sys-btn" id="s-100" onclick="setSystem(100)">100-дік жүйе (0–100)</button>
+    </div>
+    <div id="grade-rows" class="rows-list"></div>
+    <div class="calc-actions">
+      <button class="btn-gray" onclick="addRow()">+ Пән қосу</button>
+      <button class="btn-gray" onclick="clearGrades()">Тазарту</button>
+      <button class="btn-red" onclick="calcAvg()">Есептеу</button>
+    </div>
+    <div class="result-bar">
+      <div><small>Таңдалған жүйе орташа балы</small><strong id="out-avg">0.00 / 5</strong></div>
+      <div><small>100-дік жүйедегі балы</small><strong id="out-100" style="color:#34D399;">0.00 / 100</strong></div>
+      <div><small>Пән саны</small><strong id="out-cnt">0</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="page-founder" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Басқарушы туралы</h2><button type="button" class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <div class="info-text">
+      <h3 style="font-size:1.35rem;">Санжар Алмасұлы</h3>
+      <p>Türkiye Study Guide басқарушысы. Тек 50 студент қабылдаймыз: 25 Қазақстан және 25 Өзбекстан азаматы.</p>
+      <p>Мен Қазақстан азаматымын, Түркия Республикасында білім алудамын. 2023 жылы орта мектепті аяқтағаннан кейін Измирдегі Эге университетіне оқуға түстім. 2024 жылы Эге университетінің ТӨМЕР бөлімін бітіріп, таңдау саласы бойынша Карабүк, Самсун және Сиирт университеттеріне оқуға қабылдандым. Қазіргі таңда Кыркларели қаласында бағдарламалаушы мамандығы бойынша білім алудамын.</p>
+      <p>Сіздерді болашақта жиі мазалайтын сұрақтардың бірі — «Қандай маман боламын?» деген сауалға жауап табуға, шетелден сапалы білім алуға көмектесеміз. Шетелге барғанға дейін және барғаннан кейін құжаттарды рәсімдеуге, тұрғылықты жерге орналасуға, шетелдік төлқұжат пен қажетті құжаттарды дайындауға қолдау көрсетеміз. Университет таңдау және қаламен таныстыру — барлығы біздің тарапымыздан орындалады.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="page-course" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Түрік тілі курсы</h2><button class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <div class="info-text">
+      <p>Түркияда оқуға түсер алдында түрік тілін үйрену курсы (TÖMER) өтеді. Курсты өтетін қалалар мен университеттер туралы мәліметті осы бетке қосамыз.</p>
+      <ul><li>Измир — Эге университетінің TÖMER бөлімі</li><li>Кыркларели — Kırklareli Üniversitesi</li></ul>
+
+      <div class="sec-head">Т.Р. ЭГЕ УНИВЕРСИТЕТІ<br>ТҮРКІ ДҮНИЕСІН ЗЕРТТЕУ ИНСТИТУТЫ<br>ТҮРІК ТІЛІН ОҚЫТУ БӨЛІМІ (TÖBİR)<br>КУРС ЖӘНЕ ЕМТИХАН АҚЫЛАРЫ (2026-2027)</div>
+
+      <p><strong>1. Тіл деңгейі курстары (Курс ақылары)</strong></p>
+      <div class="table-box"><table class="doc-table"><thead><tr><th>Курс атаулары</th><th>Курс ақылары</th><th>Жеңілдікті ақылар (Түркі тектес жеңілдігі)*</th></tr></thead><tbody id="tb-ege"></tbody></table></div>
+
+      <p><strong>2. Емтихан, өтінім және академиялық түрік тілі курсының оқу ақылары</strong></p>
+      <div class="table-box"><table class="doc-table"><thead><tr><th>Қызмет / Емтихан атауы</th><th>Стандартты ақы</th><th>Түсіндірме / Арнайы шарт</th></tr></thead><tbody>
+        <tr><td>Алдын ала тіркелу ақысы</td><td>350 $ (≈ 175 000 ₸ / 4 500 000 сум)</td><td>Тіркелу басталған кезде алынады.</td></tr>
+        <tr><td>Түрік тілін меңгеру емтиханы (TYS)</td><td>100 $ (≈ 50 000 ₸ / 1 285 000 сум)</td><td>—</td></tr>
+        <tr><td>Жеңілдікті түрік тілін меңгеру емтиханы</td><td>50 $ (≈ 25 000 ₸ / 642 500 сум)</td><td>Тек Эге университетінің студенттері үшін жарамды.</td></tr>
+        <tr><td>Деңгей анықтау емтиханының ақысы</td><td>50 $ (≈ 25 000 ₸ / 642 500 сум)</td><td>—</td></tr>
+        <tr><td>Академиялық түрік тілі курсы</td><td>280 $ (≈ 140 000 ₸ / 3 600 000 сум)</td><td>C1 сертификаты бар тұлғалар қатыса алады.</td></tr>
+      </tbody></table></div>
+
+      <p><strong>МАҢЫЗДЫ ҚОЛДАНУ ҚАҒИДАЛАРЫ ЖӘНЕ ТҮСІНДІРМЕЛЕР</strong></p>
+      <ul>
+        <li><strong>*Түркі тектес жеңілдігінің аясы:</strong> Түркі мемлекеттерінің азаматы болып табылатын (Әзербайжан, Қазақстан, Өзбекстан, Түрікменстан, Қырғызстан, Солтүстік Кипр Түрік Республикасы), түркі тектес куәлігі бар немесе жұбайы/зайыбы Түркия Республикасының азаматы болып табылатын үміткерлерге әр курс үшін 10% жеңілдік қолданылады. Бұл санатқа кіретін студенттер үшін бірнеше курсты бірге сатып алу жеңілдігі қарастырылмаған.</li>
+        <li><strong>Төлем жоспары:</strong> Төлемдер әр курс үшін бөлек және тиісті курстың басталу күнінде алдын ала (толық) төленеді.</li>
+        <li><strong>Тұруға рұқсат (отурма изні) міндеттемесі:</strong> 1 жылдық ресми тұруға рұқсат алғысы келетін студенттер курс ақыларының толық сомасын (5 курс ақысын) алдын ала төлеуі қажет.</li>
+        <li><strong>Оқу материалдары:</strong> Оқулықтар мен қажетті негізгі ресурстар курс ақысына кіреді және студенттерге тегін таратылады.</li>
+        <li><strong>Курс сағаты:</strong> Әрбір курс жалпы 175 академиялық сабақ сағатын қамтиды.</li>
+      </ul>
+
+      <div class="video-row">
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/YYNTyHXe36E?rel=0&amp;playsinline=1" title="Эге университеті · таныстыру фильмі" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Эге университеті · таныстыру фильмі</p><a class="yt-link" href="https://www.youtube.com/watch?v=YYNTyHXe36E" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/n0_Q-Ydsm_E?rel=0&amp;playsinline=1" title="Измир қаласы · таныстыру" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Измир қаласы · таныстыру</p><a class="yt-link" href="https://www.youtube.com/watch?v=n0_Q-Ydsm_E" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+      </div>
+
+      <div class="sec-head">КЫРКЛАРЕЛИ УНИВЕРСИТЕТІ<br>TÖMER<br>ТҮРІК ТІЛІН ОҚЫТУ, ҚОЛДАНУ ЖӘНЕ ЗЕРТТЕУ ОРТАЛЫҒЫ</div>
+
+      <p id="tomer-docs" style="scroll-margin-top:90px"><strong>TÖMER-ге тіркелу үшін қажетті құжаттар:</strong></p>
+      <ul>
+        <li>1 дана төлқұжат фотосуреті (3x4 / биометриялық);</li>
+        <li>Төлқұжаттың көшірмесі (тіл курстары / оқу визасы бар беті);</li>
+        <li>KLU TÖMER өтінім нысанын толтыру (өтінім нысанын KLU TÖMER ресми веб-сайтындағы «Öğrenci» (Студент) бөлімінен жүктеп алуға болады. Сондай-ақ, бұл нысанды тікелей KLU TÖMER студенттермен жұмыс бөлімінен де алуға болады);</li>
+        <li>Курс ақысының төленгенін растайтын банк түбіртегі (Кыркларели университетінің Түрік тілін оқыту, қолдану және зерттеу орталығында білім алатын студенттер оқу ақысын Кыркларели университеті TÖMER-дің <strong>Ziraat Bankası</strong> Кыркларели бөлімшесіндегі <strong>TR08 0001 0001 0497 5366 3850 01</strong> IBAN есепшотына аударады. Төлем жасау кезінде түбіртектің түсіндірме (açıklama) бөлімінде студенттің <strong>аты-жөні, курс деңгейі және төлқұжат нөмірі</strong> міндетті түрде көрсетілуі тиіс).</li>
+      </ul>
+
+      <p><strong>Түрік тілі деңгейін анықтау және босату (муафиет) емтиханы</strong></p>
+      <p>2025–2026 оқу жылында Кыркларели университетіне бастапқы орналастыру кезеңінде (21–25 шілде 2025 ж.) және 1-қосымша орналастыру кезеңінде (8–12 қыркүйек 2025 ж.) тіркелген студенттер үшін <strong>13.09.2025</strong> күні, ал 2-қосымша орналастыру кезеңінде (20–24 қазан 2025 ж.) тіркелген студенттер үшін <strong>08.11.2025</strong> күні Түрік тілі деңгейін анықтау емтихандары өткізіледі.</p>
+      <p>Кыркларели университетінің TÖMER орталығы тарапынан университеттік орналастырулардан кейін 13.09.2025 және 08.11.2025 күндері өткізілетін Түрік тілі деңгейін анықтау емтихандарынан <strong>C1</strong> деңгейінде балл жинаған жаңадан тіркелген студенттер емтиханнан сәтті өткен болып есептеледі; ал <strong>B2</strong> деңгейінде балл алғандар оқу бітіргенге дейін Түрік тілі деңгейін анықтау емтиханын тапсырып, <strong>C1</strong> деңгейінде балл алу шартымен сәтті өткен болып саналады.</p>
+      <p><strong>Түрік тілі деңгейін анықтау емтиханының ақысы</strong></p>
+      <p>Түрік тілі деңгейін анықтау емтиханының ақысы жаңадан тіркелген студенттерден басқа барлық Кыркларели университетінің студенттері үшін <strong>500,00 TL (Бес жүз түрік лирасы)</strong>, ал түрік тілі деңгейін растайтын сертификат сұрататын және Кыркларели университетінің студенті болып табылмайтын үміткерлер үшін <strong>1.800,00 TL (Бір мың сегіз жүз түрік лирасы)</strong> болып белгіленді.</p>
+      <p>Университетімізге жаңадан тіркелген студенттер тіркеу күндерінен кейін өткізілетін алғашқы Түрік тілі деңгейін анықтау емтиханына қатыса алады және жаңадан тіркелген студенттерден бұл емтихан үшін ақы алынбайды.</p>
+      <p><strong>1. Түрік тілі деңгейін анықтау емтиханының ақысы</strong></p>
+      <ul>
+        <li><strong>Кыркларели университетінің студенттері үшін (жаңадан тіркелгендерден басқа):</strong> 500,00 TL (≈ 9,8 $ / 4 500 ₸ / 118 350 сум)</li>
+        <li><strong>Кыркларели университетінің студенті емес үміткерлер үшін:</strong> 1.800,00 TL (≈ 35,4 $ / 16 180 ₸ / 426 050 сум)</li>
+      </ul>
+      <p><strong>2. Курс ақылары</strong></p>
+      <div class="table-box"><table class="doc-table"><thead><tr><th>Курстар</th><th>Курс ұзақтығы</th><th>Сабақ сағаты</th><th>Санат / Кімдер үшін</th><th>Ақысы (TL / $ / ₸ / сум)</th></tr></thead><tbody id="tb-klu"></tbody></table></div>
+
+      <div class="video-row">
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/w2yUoc_eY5Y?rel=0&amp;playsinline=1" title="Kırklareli Üniversitesi · таныстыру фильмі" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Kırklareli Üniversitesi · таныстыру фильмі</p><a class="yt-link" href="https://www.youtube.com/watch?v=w2yUoc_eY5Y" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="page-unis" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Жоғары оқу орындары</h2><button class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <div class="info-text"><p>Біз түсіретін университеттер: Kırklareli Üniversitesi (Кыркларели) және Ondokuz Mayıs Üniversitesi (Самсун). Мамандықтар мен оқу ақысын «Бет 01» бөлімінен қараңыз.</p></div>
+
+    <div class="uni-head"><span style="font-size:1.6rem">🎓</span><div><h3>1. Kırklareli Üniversitesi</h3><small>Кыркларели қаласы</small></div></div>
+    <div class="video-row">
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/w2yUoc_eY5Y?rel=0&amp;playsinline=1" title="Kırklareli Üniversitesi · таныстыру фильмі" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Kırklareli Üniversitesi · таныстыру фильмі</p><a class="yt-link" href="https://www.youtube.com/watch?v=w2yUoc_eY5Y" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/rlsg9JsVh30?rel=0&amp;playsinline=1" title="Кыркларели қаласы · таныстыру" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Кыркларели қаласы · таныстыру</p><a class="yt-link" href="https://www.youtube.com/watch?v=rlsg9JsVh30" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+    </div>
+
+    <div class="uni-head"><span style="font-size:1.6rem">🎓</span><div><h3>2. Ondokuz Mayıs Üniversitesi</h3><small>Самсун қаласы</small></div></div>
+    <div class="video-row">
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/SN7kVF05rpE?rel=0&amp;playsinline=1" title="Ondokuz Mayıs Üniversitesi · таныстыру фильмі" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Ondokuz Mayıs Üniversitesi · таныстыру фильмі</p><a class="yt-link" href="https://www.youtube.com/watch?v=SN7kVF05rpE" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/qZ73rQxYT0M?rel=0&amp;playsinline=1" title="Самсун қаласы · таныстыру" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Самсун қаласы · таныстыру</p><a class="yt-link" href="https://www.youtube.com/watch?v=qZ73rQxYT0M" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+    </div>
+
+    <div class="uni-head"><span style="font-size:1.6rem">🎓</span><div><h3>3. Karabük Üniversitesi</h3><small>Карабүк қаласы</small></div></div>
+    <div class="video-row">
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/-a_a2T-RFcM?rel=0&amp;playsinline=1" title="Karabük Üniversitesi · таныстыру фильмі" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Karabük Üniversitesi · таныстыру фильмі</p><a class="yt-link" href="https://www.youtube.com/watch?v=-a_a2T-RFcM" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+      <div><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/8o5NCsE--TQ?rel=0&amp;playsinline=1" title="Карабүк қаласы · таныстыру" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>Карабүк қаласы · таныстыру</p><a class="yt-link" href="https://www.youtube.com/watch?v=8o5NCsE--TQ" target="_blank" rel="noopener noreferrer">YouTube-та ашу ↗</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="page-costs" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Жылдық шығын</h2><button class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <div class="info-text"><p>Университет пен қаланы таңдаңыз — жылдық шығынның статистикасы автоматты есептеледі. Оқу ақысы «Бет 01» кестесінен алынған; тұрмыс шығындары — орташа болжам.</p></div>
+    <div class="cost-ctrl">
+      <div><label>Университет / факультет</label><select id="c-uni" class="input-field" onchange="calcCosts()"></select></div>
+      <div><label>Қала (тұрмыс шығыны)</label><select id="c-city" class="input-field" onchange="calcCosts()"><option value="klu">Кыркларели</option><option value="omu">Самсун</option></select></div>
+    </div>
+    <div class="stat-cards" id="c-cards"></div>
+    <div class="cost-main"><div class="donut" id="c-donut" data-total=""></div><div id="c-bars"></div></div>
+    <div class="table-box" style="margin-top:22px"><table class="doc-table" id="c-table"></table></div>
+    <div class="pay-note">Ескерту: тұрмыс шығындары (тұрғын үй, тамақ, көлік, сақтандыру) — орташа ориентир, нақты сома өмір салтыңызға қарай өзгереді. Бағам: 1 USD ≈ 50,8 TL ≈ 454 ₸ ≈ 12 030 сум.</div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="page-register" class="sub-page">
+  <div class="panel-card">
+    <div class="panel-header"><h2>Тіркелу, келісім шарт және төлем</h2><button class="back-btn" onclick="openPage('home')">← Басты бет</button></div>
+    <div class="info-text"><h3>1. Өтініш қалдыру</h3><p>Деректеріңізді толтырып, WhatsApp арқылы жіберіңіз. Біз сізбен байланысып, келісім шартты рәсімдейміз.</p></div>
+    <div class="reg-form" style="margin-top:14px">
+      <input class="input-field" id="r-name" placeholder="Аты-жөні">
+      <input class="input-field" id="r-country" placeholder="Ел (Қазақстан / Өзбекстан)">
+      <input class="input-field" id="r-phone" placeholder="Телефон / WhatsApp">
+      <input class="input-field" id="r-gpa" placeholder="Аттестат орташа балы">
+      <textarea class="input-field full" id="r-msg" rows="3" placeholder="Қызықтыратын университет / мамандық"></textarea>
+    </div>
+    <div class="seg-label">Өтінішті кім арқылы жібересіз?</div>
+    <div class="seg">
+      <button type="button" class="seg-btn active" id="ch-kz" onclick="setChannel('kz')">Қазақстан арқылы<small>+7 747 168 03 67</small></button>
+      <button type="button" class="seg-btn" id="ch-tr" onclick="setChannel('tr')">Түркия арқылы (тікелей)<small>+90 501 005 29 34</small></button>
+    </div>
+    <button type="button" class="btn-wa" style="margin-top:14px;width:100%" onclick="sendApply()">Өтінішті WhatsApp арқылы жіберу</button>
+    <div class="form-status" id="r-status"></div>
+
+    <div class="info-text" style="margin-top:34px"><h3>2. Төлем</h3></div>
+    <div class="pay-grid">
+      <div class="pay-box">
+        <h4>💳 Төлем деректері</h4>
+        <div class="cc">
+          <div class="cc-top"><div class="cc-chip"></div><div class="cc-tag notranslate" translate="no">TÜRKİYE STUDY GUIDE</div></div>
+          <div class="cc-num notranslate" translate="no" id="cp-card">0000 0000 0000 0000</div>
+          <div class="cc-bottom">Қызмет ақысы · карта нөмірі</div>
+        </div>
+        <button type="button" class="copy-btn card-copy" onclick="copyText('cp-card',this)">Карта нөмірін көшіру</button>
+        <div class="copy-row"><div class="cv"><small>Қызмет ақысы · IBAN</small><b id="cp-iban2">TR00 0000 0000 0000 0000 0000 00</b></div><button type="button" class="copy-btn" onclick="copyText('cp-iban2',this)">Көшіру</button></div>
+        <div class="copy-row"><div class="cv"><small>Алушы · Kırklareli Üniversitesi TÖMER (Ziraat Bankası) · IBAN</small><b id="cp-iban">TR08 0001 0001 0497 5366 3850 01</b></div><button type="button" class="copy-btn" onclick="copyText('cp-iban',this)">Көшіру</button></div>
+        <div class="pay-note">Төлем жасағанда түбіртек түсініктемесіне (açıklama) аты-жөніңізді, курс деңгейін және төлқұжат нөміріңізді жазыңыз.</div>
+      </div>
+      <div class="pay-box">
+        <h4>✅ Төлемді растау</h4>
+        <div class="pay-form">
+          <div class="full"><label>Аты-жөні</label><input id="p-name" class="input-field" placeholder="Аты-жөніңіз" autocomplete="name"></div>
+          <div class="full"><label>Төлем мақсаты</label><select id="p-purpose" class="input-field"><option>Түрік тілі курсы (TÖMER)</option><option>Университет оқу ақысы</option><option>Қызмет ақысы</option><option>Басқа</option></select></div>
+          <div class="full"><label>Сома (USD)</label><input id="p-amount" class="input-field" type="number" min="1" placeholder="350"></div>
+        </div>
+        <button type="button" class="btn-wa" style="margin-top:14px;width:100%" onclick="sendReceipt()">Чекті WhatsApp арқылы жіберу</button>
+        <div class="form-status" id="p-status"></div>
+        <div class="pay-note">Төлем чегі +90 501 005 29 34 нөміріне жіберіледі. WhatsApp ашылған соң чектің скриншотын немесе PDF-ін хабарламаға қосыңыз.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="container footer-inner">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg" alt="TR" class="flag-icon">
+      <span>© 2027 Türkiye Study Guide</span>
+    </div>
+    <div><span>Пошта:</span> <a class="notranslate" translate="no" href="mailto:sanzaralmasly68@gmail.com">sanzaralmasly68@gmail.com</a></div>
+  </div>
+</footer>
+
+<script>
+/* ===== БАПТАУЛАР ===== */
+const WA_APPLY = { kz: '77471680367', tr: '905010052934' };  /* өтініш: Қазақстан / Түркия */
+const WA_RECEIPT = '905010052934';                            /* чекті растау */
+const PAY_CARD = '5311 0200 2078 2307';                       /* қызмет ақысына карта нөмірі */
+const PAY_IBAN = 'TR46 0001 0090 1077 0846 0050 01';          /* қызмет ақысына IBAN */
+
+const $ = id => document.getElementById(id);
+const PAGES = ['universities','calculator','founder','course','unis','costs','register'];
+let sys = 5, applyCh = 'kz';
+
+/* ТАЙМЕР */
+const deadline = new Date("September 12, 2027 23:59:59").getTime();
+function tickTimer(){
+  const diff = Math.max(0, deadline - Date.now());
+  $('t-days').innerText = Math.floor(diff/86400000);
+  $('t-hours').innerText = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  $('t-mins').innerText = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  $('t-secs').innerText = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+setInterval(tickTimer,1000); tickTimer();
+
+/* БЕТ АУЫСТЫРУ */
+function openPage(name){
+  $('page-home').style.display = name==='home' ? 'block' : 'none';
+  PAGES.forEach(p => $('page-'+p).classList.toggle('active', p===name));
+  if(name==='costs') calcCosts();
+  window.scrollTo(0,0);
+}
+function goDocs(){ openPage('course'); setTimeout(() => { const e = $('tomer-docs'); if(e) e.scrollIntoView({behavior:'smooth', block:'start'}); }, 80); }
+
+/* ТІЛ: GOOGLE TRANSLATE */
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'kk',includedLanguages:'kk,uz,ru,tr,en',autoDisplay:false},'google_translate_element');
+}
+function curLang(){ const m = document.cookie.match(/googtrans=\/[^/]+\/([a-z]+)/); return m ? m[1] : 'kk'; }
+function markLang(l){ ['kk','uz','ru','tr','en'].forEach(x => $('l-'+x).classList.toggle('active', x===l)); }
+function setLang(l){
+  if(l===curLang()) return;
+  const host = location.hostname;
+  if(l==='kk'){
+    const past = 'expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+    document.cookie = 'googtrans=;'+past; document.cookie = 'googtrans=;'+past+';domain='+host;
+    markLang('kk'); location.reload(); return;
+  }
+  document.cookie = 'googtrans=/kk/'+l+';path=/'; document.cookie = 'googtrans=/kk/'+l+';path=/;domain='+host;
+  markLang(l);
+  const combo = document.querySelector('.goog-te-combo');
+  if(combo){ combo.value = l; combo.dispatchEvent(new Event('change')); } else location.reload();
+}
+markLang(curLang());
+
+/* ===== ДЕРЕКТЕР: университет кестелері ===== */
+/* Формат: Түрікше атауы | Қазақша | TL | USD | KZT | UZS [| 2-бөлім TL | USD | KZT | UZS] */
+const KLU = [
+'Tıp Fakültesi|Медицина факультеті|230 870,00 TL|$4,542|2 061 335 ₸|54 654 270 сум',
+'Devlet Konservatuvarı|Мемлекеттік консерватория|126 776,00 TL|$2,494|1 131 920 ₸|30 011 945 сум',
+'İİBF (İngilizce İktisat / Uluslararası İlişkiler)|Ағылшынша экономика / Халықаралық қатынастар|51 465,00 TL|$1,013|459 505 ₸|12 183 410 сум',
+'Mimarlık, Mühendislik ve Teknoloji Fakülteleri|Сәулет, Инженерия және Технология|45 406,00 TL|$893|405 410 ₸|10 749 050 сум',
+'Enstitüler|Магистратура / Докторантура институттары|45 000,00 TL|$885|401 785 ₸|10 652 930 сум',
+'Fen-Edebiyat Fakültesi (İngiliz Dili ve Mütercim)|Ағылшын тілі және аударма ісі|42 837,00 TL|$843|382 470 ₸|10 140 880 сум',
+'Fen-Edebiyat Fakültesi (Fen Bölümleri)|Жаратылыстану ғылымдары бөлімдері|38 054,00 TL|$749|339 765 ₸|9 008 590 сум',
+'Hukuk Fakültesi, İİBF (Diğer) ve Yüksekokullar|Құқық, Экономика және Жоғары мектептер|34 310,00 TL|$675|306 340 ₸|8 122 270 сум',
+'İlahiyat, Sağlık Bilimleri, Turizm ve Uygulamalı Bilimler|Теология, Денсаулық, Туризм|30 498,00 TL|$600|272 300 ₸|7 219 845 сум',
+'Fen-Edebiyat Fakültesi (Edebiyat ve Sosyal Bilimler)|Әдебиет және Әлеуметтік ғылымдар|28 558,00 TL|$562|254 980 ₸|6 760 585 сум',
+'Meslek Yüksekokulları|Кәсіптік жоғары мектептер / Колледж|22 860,00 TL|$450|204 105 ₸|5 411 690 сум'];
+const OMU = [
+'Tıp Fakültesi|Медицина факультеті|397 000,00 TL|$7,811|3 544 630 ₸|93 982 510 сум',
+'Tıp Fakültesi (İngilizce)|Медицина - Ағылшынша|477 000,00 TL|$9,385|4 258 915 ₸|112 921 050 сум',
+'Diş Hekimliği Fakültesi|Стоматология факультеті|318 000,00 TL|$6,257|2 839 275 ₸|75 280 700 сум',
+'Eczacılık Fakültesi|Фармацевтика|272 000,00 TL|$5,352|2 428 565 ₸|64 391 040 сум|136 000 TL|$2,676|1 214 280 ₸|32 195 520 сум',
+'Devlet Konservatuarı|Мемлекеттік консерватория|183 000,00 TL|$3,601|1 633 925 ₸|43 321 910 сум|91 500 TL|$1,800|816 960 ₸|21 660 955 сум',
+'Veteriner Fakültesi|Ветеринария факультеті|121 000,00 TL|$2,381|1 080 355 ₸|28 644 545 сум|60 500 TL|$1,190|540 175 ₸|14 322 270 сум',
+'Mimarlık Fakültesi|Сәулет факультеті|121 000,00 TL|$2,381|1 080 355 ₸|28 644 545 сум|60 500 TL|$1,190|540 175 ₸|14 322 270 сум',
+'İktisadi ve İdari Bilimler Fakültesi (İngilizce)|Экономика - Ағылшынша|121 000,00 TL|$2,381|1 080 355 ₸|28 644 545 сум|60 500 TL|$1,190|540 175 ₸|14 322 270 сум',
+'Güzel Sanatlar Fakültesi|Бейнелеу өнері факультеті|100 000,00 TL|$1,968|892 855 ₸|23 673 175 сум|50 000 TL|$984|446 425 ₸|11 836 590 сум',
+'Sağlık Bilimleri Fakültesi|Денсаулық ғылымдары факультеті|100 000,00 TL|$1,968|892 855 ₸|23 673 175 сум|50 000 TL|$984|446 425 ₸|11 836 590 сум',
+'Hazırlık Sınıfı|Тіл дайындық курсы / TÖMER|82 000,00 TL|$1,613|732 140 ₸|19 412 005 сум',
+'Yaşar Doğu Spor Bilimleri Fakültesi|Спорт ғылымдары|80 000,00 TL|$1,574|714 285 ₸|18 938 540 сум|40 000 TL|$787|357 140 ₸|9 469 270 сум',
+'Sağlık Hizmetleri Meslek Yüksekokulu|Медициналық колледж|80 000,00 TL|$1,574|714 285 ₸|18 938 540 сум|40 000 TL|$787|357 140 ₸|9 469 270 сум',
+'Mühendislik, Ziraat ve Fen Fakülteleri|Инженерия, Ауыл шаруашылығы, Жаратылыстану|74 000,00 TL|$1,456|660 710 ₸|17 518 150 сум|37 000 TL|$728|330 355 ₸|8 759 075 сум',
+'Ali Fuad Başgil Hukuk Fakültesi|Құқық факультеті|69 000,00 TL|$1,358|616 070 ₸|16 334 490 сум',
+'İktisadi ve İdari Bilimler Fakültesi|Экономика және басқару|69 000,00 TL|$1,358|616 070 ₸|16 334 490 сум|34 500 TL|$679|308 035 ₸|8 167 245 сум',
+'İnsan ve Toplum Bilimleri Fakültesi (Psikoloji)|Психология|68 000,00 TL|$1,338|607 140 ₸|16 097 760 сум|34 000 TL|$669|303 570 ₸|8 048 880 сум',
+'Doktora (İngilizce)|Докторантура - Ағылшынша|61 000,00 TL|$1,200|544 640 ₸|14 440 635 сум|30 500 TL|$600|272 320 ₸|7 220 320 сум',
+'Yüksek Lisans (İngilizce)|Магистратура - Ағылшынша|54 000,00 TL|$1,062|482 140 ₸|12 783 515 сум|27 000 TL|$531|241 070 ₸|6 391 755 сум',
+'İnsan ve Toplum Bilimleri, İlahiyat, Eğitim, İletişim, Turizm, Çarşamba İTBF|Әлеумет. ғылымдар, Теология, Білім, Коммуникация, Туризм|48 000,00 TL|$944|428 570 ₸|11 363 125 сум|24 000 TL|$472|214 285 ₸|5 681 560 сум',
+'Meslek Yüksekokulları & Doktora (Türkçe)|Колледждер және Докторантура|41 000,00 TL|$807|366 070 ₸|9 706 000 сум|20 500 TL|$403|183 035 ₸|4 853 000 сум',
+'Yüksek Lisans (Türkçe)|Магистратура - Түрікше|36 000,00 TL|$708|321 430 ₸|8 522 345 сум|18 000 TL|$354|160 715 ₸|4 261 170 сум'];
+function buildUniTable(box, rows){
+  let h = '<table><thead><tr><th>Факультет / Мамандық</th><th>Түрік лирасы (TL)</th><th>АҚШ доллары (USD)</th><th>Қазақстан теңгесі (KZT)</th><th>Өзбекстан сомы (UZS)</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    const f = r.split('|'), two = f.length > 6;
+    h += `<tr><td><strong>${f[0]}</strong> (${f[1]})</td>
+      <td>${f[2]}${two ? `<br><small>(2-бөлім: ${f[6]})</small>` : ''}</td>
+      <td><span class="price-tag">${f[3]}</span>${two ? `<br><small>(${f[7]})</small>` : ''}</td>
+      <td>${f[4]}${two ? `<br><small>(${f[8]})</small>` : ''}</td>
+      <td>${f[5]}${two ? `<br><small>(${f[9]})</small>` : ''}</td></tr>`;
+  });
+  box.innerHTML = h + '</tbody></table>';
+}
+buildUniTable($('tbl-klu'), KLU); buildUniTable($('tbl-omu'), OMU);
+
+/* Түрік тілі курстары */
+(function(){
+  let h = '';
+  ['A1','A2','B1','B2','C1'].forEach(l => h += `<tr><td>${l} курсы</td><td>350 $ (≈ 175 000 ₸ / 4 500 000 сум)</td><td>315 $ (≈ 157 500 ₸ / 4 050 000 сум)</td></tr>`);
+  $('tb-ege').innerHTML = h;
+  const L = [
+    ['A1','7 апта',210,'13.000 TL (≈ 255 $ / 116 860 ₸ / 3 077 000 сум)','17.000 TL (≈ 334 $ / 152 815 ₸ / 4 023 800 сум)'],
+    ['A2','6 апта',180,'11.000 TL (≈ 216 $ / 98 880 ₸ / 2 603 600 сум)','15.000 TL (≈ 295 $ / 134 835 ₸ / 3 550 400 сум)'],
+    ['B1','6 апта',180,'11.000 TL (≈ 216 $ / 98 880 ₸ / 2 603 600 сум)','15.000 TL (≈ 295 $ / 134 835 ₸ / 3 550 400 сум)'],
+    ['B2','6 апта',180,'11.000 TL (≈ 216 $ / 98 880 ₸ / 2 603 600 сум)','15.000 TL (≈ 295 $ / 134 835 ₸ / 3 550 400 сум)'],
+    ['C1','7 апта',210,'13.000 TL (≈ 255 $ / 116 860 ₸ / 3 077 000 сум)','17.000 TL (≈ 334 $ / 152 815 ₸ / 4 023 800 сум)']];
+  h = '';
+  L.forEach(r => h += `<tr><td rowspan="2">${r[0]}</td><td rowspan="2">${r[1]}</td><td rowspan="2">${r[2]}</td><td>Кыркларели университетінің студенттері</td><td>${r[3]}</td></tr><tr><td>Басқа тыңдаушылар</td><td>${r[4]}</td></tr>`);
+  $('tb-klu').innerHTML = h;
+})();
+
+/* КАЛЬКУЛЯТОР */
+const SUBJECTS = ["Математика","Физика","Тарих","Тіл"];
+function buildRows(){ $('grade-rows').innerHTML = ''; SUBJECTS.forEach(s => addRow(s)); }
+function addRow(name){
+  const div = document.createElement('div'); div.className = 'grade-row';
+  div.innerHTML = `<input type="text" class="input-field subj-inp" placeholder="Пән атауы">
+    <input type="number" step="0.01" min="0" max="${sys}" class="input-field val-inp" placeholder="Баға (0–${sys})" oninput="calcAvg()">
+    <button type="button" class="del-btn" onclick="delRow(this)">✕</button>`;
+  if(typeof name === 'string') div.querySelector('.subj-inp').value = name;
+  $('grade-rows').appendChild(div);
+}
+function delRow(btn){ if($('grade-rows').children.length > 1){ btn.parentElement.remove(); calcAvg(); } }
+function setSystem(n){
+  sys = n;
+  [4,5,10,100].forEach(k => $('s-'+k).classList.toggle('active', k===n));
+  document.querySelectorAll('.val-inp').forEach(inp => { inp.max = n; inp.placeholder = `Баға (0–${n})`; });
+  calcAvg();
+}
+function clearGrades(){ document.querySelectorAll('.val-inp').forEach(inp => inp.value = ''); calcAvg(); }
+function calcAvg(){
+  let sum = 0, cnt = 0;
+  document.querySelectorAll('.val-inp').forEach(inp => { const v = parseFloat(inp.value); if(!isNaN(v) && v >= 0 && v <= sys){ sum += v; cnt++; } });
+  const avg = cnt ? sum/cnt : 0, p100 = cnt ? (avg/sys)*100 : 0;
+  $('out-avg').innerText = `${avg.toFixed(2)} / ${sys}`;
+  $('out-100').innerText = `${p100.toFixed(2)} / 100`;
+  $('out-cnt').innerText = cnt;
+}
+
+/* ЖЫЛДЫҚ ШЫҒЫН СТАТИСТИКАСЫ */
+const RATE = { TL:50.83, KZT:453.8, UZS:12033 };
+const UNI_PRICES = [
+ ['KLU · Инженерия / Сәулет / Технология',893],['KLU · Ағылшынша экономика / Халықаралық қатынас',1013],['KLU · Медицина',4542],['KLU · Әдебиет және әлеум. ғылымдар',562],['KLU · Колледж (MYO)',450],
+ ['OMÜ · Инженерия / Ауыл шаруашылығы / Жаратылыстану',1456],['OMÜ · Экономика және басқару',1358],['OMÜ · Психология',1338],['OMÜ · Медицина',7811],['OMÜ · Стоматология',6257],['OMÜ · Сәулет',2381]];
+const LIVING = { klu:{house:1500,food:1300,trans:200,ins:180,other:420}, omu:{house:1800,food:1400,trans:250,ins:180,other:470} };
+const CATS = [['tuition','Оқу ақысы','#E30A17'],['house','Тұрғын үй','#0F172A'],['food','Тамақтану','#F59E0B'],['trans','Көлік','#0EA5E9'],['ins','Сақтандыру, рұқсат','#10B981'],['other','Басқа шығын','#8B5CF6']];
+const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g,' ');
+UNI_PRICES.forEach(([t,v]) => { const o = document.createElement('option'); o.textContent = `${t} — $${fmt(v)}`; o.value = v; $('c-uni').appendChild(o); });
+function calcCosts(){
+  const v = Object.assign({tuition: +$('c-uni').value}, LIVING[$('c-city').value]);
+  const total = Object.values(v).reduce((a,b) => a+b, 0);
+  $('c-cards').innerHTML = [['Жылдық жиынтық',`$${fmt(total)}`,'hl'],['Айына орташа',`$${fmt(total/12)}`,''],['Теңгемен',`${fmt(total*RATE.KZT)} ₸`,''],['Соммен',`${fmt(total*RATE.UZS)} сум`,'']]
+    .map(([a,b,c]) => `<div class="stat-card ${c}"><small>${a}</small><strong>${b}</strong></div>`).join('');
+  let acc = 0; const segs = CATS.map(([k,,col]) => { const p = v[k]/total*100, s = `${col} ${acc}% ${acc+p}%`; acc += p; return s; });
+  $('c-donut').style.background = `conic-gradient(${segs.join(',')})`; $('c-donut').dataset.total = `$${fmt(total)}`;
+  $('c-bars').innerHTML = CATS.map(([k,t,col]) => { const p = v[k]/total*100; return `<div class="bar-line"><div class="bar-top"><span><i class="dot" style="background:${col}"></i>${t}</span><span>$${fmt(v[k])} · ${p.toFixed(1)}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${col}"></div></div></div>`; }).join('');
+  $('c-table').innerHTML = '<thead><tr><th>Шығын түрі</th><th>USD</th><th>TL</th><th>KZT</th><th>UZS</th></tr></thead><tbody>' +
+    CATS.map(([k,t]) => `<tr><td>${t}</td><td>$${fmt(v[k])}</td><td>${fmt(v[k]*RATE.TL)} TL</td><td>${fmt(v[k]*RATE.KZT)} ₸</td><td>${fmt(v[k]*RATE.UZS)} сум</td></tr>`).join('') +
+    `<tr><td><b>Барлығы</b></td><td><b>$${fmt(total)}</b></td><td><b>${fmt(total*RATE.TL)} TL</b></td><td><b>${fmt(total*RATE.KZT)} ₸</b></td><td><b>${fmt(total*RATE.UZS)} сум</b></td></tr></tbody>`;
+}
+calcCosts();
+
+/* ===== ТӨЛЕМ: көшіру ===== */
+$('cp-card').textContent = PAY_CARD; $('cp-iban2').textContent = PAY_IBAN;
+function copyText(id, btn){
+  const t = $(id).textContent.trim(), old = btn.textContent;
+  const done = () => { btn.textContent = 'Көшірілді ✓'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = old; btn.classList.remove('ok'); }, 1600); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+
+/* ===== WHATSAPP ===== */
+function openWA(num, text){
+  const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+  const w = window.open(url, '_blank');
+  if(!w) location.href = url;
+}
+function setChannel(c){
+  applyCh = c;
+  $('ch-kz').classList.toggle('active', c === 'kz');
+  $('ch-tr').classList.toggle('active', c === 'tr');
+}
+function say(id, text, ok){ const s = $(id); s.style.color = ok ? '#065F46' : '#DC2626'; s.textContent = text; }
+const val = id => $(id).value.trim();
+function sendApply(){
+  if(!val('r-name') || !val('r-phone')) return say('r-status', 'Аты-жөніңізді және телефон нөміріңізді енгізіңіз', false);
+  let text = 'Сәлеметсіз бе! Türkiye Study Guide бойынша өтініш бергім келеді.';
+  text += `\nАты-жөні: ${val('r-name')}`;
+  if(val('r-country')) text += `\nЕл: ${val('r-country')}`;
+  text += `\nТелефон: ${val('r-phone')}`;
+  if(val('r-gpa')) text += `\nОрташа балл: ${val('r-gpa')}`;
+  if(val('r-msg')) text += `\nҚалау: ${val('r-msg')}`;
+  say('r-status', 'WhatsApp ашылуда...', true);
+  openWA(WA_APPLY[applyCh], text);
+}
+function sendReceipt(){
+  if(!val('p-name')) return say('p-status', 'Аты-жөніңізді енгізіңіз', false);
+  if(!val('p-amount') || +val('p-amount') <= 0) return say('p-status', 'Төлем сомасын енгізіңіз', false);
+  const text = `Сәлеметсіз бе! Төлем жасадым.\nАты-жөні: ${val('p-name')}\nМақсаты: ${$('p-purpose').value}\nСомасы: ${val('p-amount')} USD\nЧекті қосымша жіберемін.`;
+  say('p-status', 'WhatsApp ашылуда... Чекті хабарламаға қосыңыз.', true);
+  openWA(WA_RECEIPT, text);
+}
+
+buildRows();
+</script>
+<script async defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
